@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anatomi Interaktif Mesin Audit Siklus Penjualan PT NDU (Arens Ch. 14)</title>
+  <style>
+    :root {
+      --bg-workspace: #0b0d13;
+      --card-bg: #12151f;
+      --card-border: #262c3d;
+      --metal-base: #1b202e;
+      --metal-rim: #3a445d;
+      --metal-highlight: #64748b;
+      --accent-lit: #38bdf8;
+      --accent-danger: #f43f5e;
+      --accent-warn: #fbbf24;
+      --accent-success: #10b981;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --mono-font: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-workspace);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1080px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* CARD FRAME CONTAINER SESUAI SPESIFIKASI SKILL ANATOMY */
+    .engineering-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+      position: relative;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      background: #171b28;
+      border-bottom: 1px solid var(--card-border);
+      font-family: var(--mono-font);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .card-header .figure-idx {
+      color: var(--accent-lit);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-header .figure-idx::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--accent-lit);
+      display: inline-block;
+      box-shadow: 0 0 8px var(--accent-lit);
+    }
+
+    .card-header .spec-id {
+      color: var(--text-muted);
+    }
+
+    /* SVG VIEWPORT AREA */
+    .viewport {
+      width: 100%;
+      height: 480px;
+      background: radial-gradient(circle at 50% 50%, #171c2b 0%, #0d1017 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg#rig-svg {
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+
+    /* CARD FOOTER TELEMETRY & HINT */
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 18px;
+      background: #131722;
+      border-top: 1px solid var(--card-border);
+      font-family: var(--mono-font);
+      font-size: 11px;
+      gap: 12px;
+    }
+
+    .hint-label {
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hint-label kbd {
+      background: #242b3d;
+      padding: 2px 6px;
+      border-radius: 3px;
+      color: #cbd5e1;
+      border: 1px solid #374151;
+    }
+
+    .telemetry-readout {
+      color: var(--accent-lit);
+      display: flex;
+      gap: 16px;
+    }
+
+    .telemetry-item span {
+      color: var(--text-muted);
+    }
+
+    /* CONTROLS WORKBENCH PANEL */
+    .control-console {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .control-console {
+        grid-template-columns: 320px 1fr;
+      }
+    }
+
+    .selector-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pane-title {
+      font-size: 11px;
+      font-family: var(--mono-font);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .anomaly-btn {
+      background: #181d2a;
+      border: 1px solid #2a3347;
+      color: var(--text-main);
+      padding: 9px 12px;
+      border-radius: 4px;
+      text-align: left;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .anomaly-btn:hover {
+      background: #202738;
+      border-color: #3b4763;
+    }
+
+    .anomaly-btn.active {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: var(--accent-lit);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+    }
+
+    .anomaly-btn .btn-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+    }
+
+    .anomaly-btn .badge {
+      font-size: 9px;
+      font-family: var(--mono-font);
+      padding: 1px 5px;
+      border-radius: 2px;
+      background: #2b3448;
+    }
+
+    .anomaly-btn.active .badge {
+      background: var(--accent-lit);
+      color: #0b0d13;
+      font-weight: 700;
+    }
+
+    .anomaly-btn .btn-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* TELEMETRY DETAIL INSPECTOR */
+    .detail-pane {
+      background: #0f121a;
+      border: 1px solid #23293a;
+      border-radius: 4px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .audit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+    }
+
+    .metric-box {
+      background: #161a26;
+      border: 1px solid #283044;
+      padding: 8px 10px;
+      border-radius: 3px;
+    }
+
+    .metric-label {
+      font-size: 10px;
+      font-family: var(--mono-font);
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .metric-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .aje-box {
+      background: #131824;
+      border-left: 3px solid var(--accent-lit);
+      padding: 10px 12px;
+      font-family: var(--mono-font);
+      font-size: 11px;
+    }
+
+    .aje-title {
+      color: var(--accent-lit);
+      font-weight: 700;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      font-size: 10px;
+    }
+
+    .aje-entry {
+      color: #e2e8f0;
+      white-space: pre-wrap;
+    }
+
+    /* CAPTION & KEY LIST */
+    .caption-footer {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 0 4px;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 4px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-family: var(--mono-font);
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- ENGINEERING CARD FRAME (SKILL ANATOMY SPEC) -->
+    <div class="engineering-card">
+      <div class="card-header">
+        <div class="figure-idx">FIG 01 // AUDIT COMPARATOR RIG</div>
+        <div class="spec-id">ARENS CH.14 · PT NDU FY2023 · ISOMETRIC TEST-BENCH</div>
+      </div>
+
+      <div class="viewport">
+        <!-- ISOMETRIC RIG SVG -->
+        <svg id="rig-svg" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <!-- 4-Tone Metallic Shading Gradients -->
+            <linearGradient id="gradBed" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1e2433" />
+              <stop offset="100%" stop-color="#0e111a" />
+            </linearGradient>
+
+            <linearGradient id="gradRail" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#94a3b8" />
+              <stop offset="50%" stop-color="#475569" />
+              <stop offset="100%" stop-color="#1e293b" />
+            </linearGradient>
+
+            <linearGradient id="gradCarriage" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#0284c7" />
+            </linearGradient>
+
+            <linearGradient id="gradBrass" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fef08a" />
+              <stop offset="50%" stop-color="#ca8a04" />
+              <stop offset="100%" stop-color="#713f12" />
+            </linearGradient>
+
+            <!-- Grid Filter Effect -->
+            <pattern id="isoGrid" width="40" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 0 10 L 20 0 L 40 10 L 20 20 Z" fill="none" stroke="#192030" stroke-width="0.75" />
+            </pattern>
+          </defs>
+
+          <!-- ISOMETRIC WORKBENCH BASEPLATE -->
+          <rect width="1000" height="500" fill="url(#isoGrid)" />
+
+          <!-- Rubber Leveling Feet (4 Corners) -->
+          <ellipse cx="200" cy="380" rx="22" ry="11" fill="#080a0f" stroke="#222b3d" stroke-width="2" />
+          <ellipse cx="800" cy="380" rx="22" ry="11" fill="#080a0f" stroke="#222b3d" stroke-width="2" />
+          <ellipse cx="500" cy="450" rx="26" ry="13" fill="#080a0f" stroke="#222b3d" stroke-width="2" />
+          <ellipse cx="500" cy="210" rx="22" ry="11" fill="#080a0f" stroke="#222b3d" stroke-width="2" />
+
+          <!-- Heavy Machine Bedplate (Slab) -->
+          <g id="machine-bed">
+            <!-- Bed Lower Wall -->
+            <polygon points="200,360 500,430 500,446 200,376" fill="#0f131d" stroke="#1d2436" />
+            <polygon points="500,430 800,360 800,376 500,446" fill="#151a26" stroke="#1d2436" />
+            <!-- Bed Top Surface with Oil Groove Chamfer -->
+            <polygon points="500,190 800,260 500,430 200,360" fill="url(#gradBed)" stroke="#333f57" stroke-width="2" />
+            <polygon points="500,202 780,265 500,418 220,355" fill="none" stroke="#222a3a" stroke-width="1.5" />
+          </g>
+
+          <!-- Engraved Millimeter Rules Along Axis -->
+          <g id="engraved-scale" stroke="#37435f" stroke-width="1">
+            <line x1="240" y1="350" x2="246" y2="353" />
+            <line x1="280" y1="360" x2="286" y2="363" />
+            <line x1="320" y1="370" x2="326" y2="373" />
+            <line x1="360" y1="380" x2="366" y2="383" />
+            <line x1="400" y1="390" x2="406" y2="393" />
+            <line x1="440" y1="400" x2="446" y2="403" />
+            <line x1="480" y1="410" x2="486" y2="413" />
+          </g>
+
+          <!-- Brass Asset Specification Nameplate -->
+          <polygon points="460,410 540,392 540,404 460,422" fill="url(#gradBrass)" stroke="#451a03" stroke-width="1" />
+          <text x="500" y="411" fill="#451a03" font-size="6" font-family="monospace" font-weight="bold" text-anchor="middle" transform="rotate(-12, 500, 411)">PT NDU AUDIT RIG // 2023</text>
+
+          <!-- GANTRY RAILS (Hardened Chrome Steel) -->
+          <g id="gantry-structure">
+            <!-- Left Upright Post -->
+            <polygon points="310,210 330,215 330,340 310,335" fill="#475569" />
+            <polygon points="330,215 345,210 345,335 330,340" fill="#334155" />
+            <ellipse cx="328" cy="212" rx="16" ry="6" fill="#64748b" />
+
+            <!-- Right Upright Post -->
+            <polygon points="655,210 675,215 675,340 655,335" fill="#475569" />
+            <polygon points="675,215 690,210 690,335 675,340" fill="#334155" />
+            <ellipse cx="673" cy="212" rx="16" ry="6" fill="#64748b" />
+
+            <!-- Dual Gantry Traverse Rail Bars -->
+            <path d="M 328,218 L 673,218 L 673,226 L 328,226 Z" fill="url(#gradRail)" stroke="#1e293b" />
+            <path d="M 328,240 L 673,240 L 673,248 L 328,248 Z" fill="url(#gradRail)" stroke="#1e293b" />
+
+            <!-- Lower Feed Way (Completeness Tracing Path: BL -> Invoice) -->
+            <path d="M 270,335 L 730,230" stroke="#0284c7" stroke-width="4" stroke-dasharray="6,4" opacity="0.6" />
+            <!-- Upper Optical Vouching Way (Occurrence Vouching Path: Invoice -> BL) -->
+            <path d="M 730,215 L 270,320" stroke="#f43f5e" stroke-width="4" stroke-dasharray="6,4" opacity="0.6" />
+          </g>
+
+          <!-- STATION 1: CREDIT LIMIT OVERRIDE VALVE (SPRING-LOADED BYPASS) -->
+          <g id="station-credit" class="interactive-node" transform="translate(300, 305)">
+            <ellipse cx="0" cy="15" rx="20" ry="10" fill="#1e2433" stroke="#334155" />
+            <!-- Valve Stem & Knurled Knob -->
+            <rect x="-6" y="-30" width="12" height="35" fill="url(#gradBrass)" stroke="#78350f" />
+            <ellipse cx="0" cy="-30" rx="18" ry="7" fill="url(#gradBrass)" stroke="#78350f" />
+            <!-- Coil Spring -->
+            <path d="M-8,-15 Q0,-18 8,-15 Q0,-12 -8,-9 Q0,-6 8,-3 Q0,0 -8,3 Q0,6 8,9" fill="none" stroke="#94a3b8" stroke-width="3" />
+            <!-- Indicator Pin -->
+            <circle id="pin-credit" cx="0" cy="-45" r="5" fill="#10b981" />
+            <text x="0" y="32" fill="#94a3b8" font-size="8" font-family="monospace" text-anchor="middle">LIMIT VALVE (185M vs 100M)</text>
+          </g>
+
+          <!-- STATION 2: CUTOFF CHRONO BLADE GATE (31 DEC PISAH BATAS) -->
+          <g id="station-cutoff" transform="translate(420, 260)">
+            <!-- Gate Frame -->
+            <polygon points="-15,-60 15,-60 15,10 -15,10" fill="#1e293b" stroke="#334155" />
+            <!-- Guillotine Blade -->
+            <polygon id="blade-cutoff" points="-10,-40 10,-40 10,-10 0,5 -10,-10" fill="#f43f5e" stroke="#991b1b" />
+            <text x="0" y="24" fill="#94a3b8" font-size="8" font-family="monospace" text-anchor="middle">CUTOFF GATE 31-DEC</text>
+          </g>
+
+          <!-- STATION 3: UNBILLED SHIPMENT DETECTOR (COMPLETENESS SENSOR) -->
+          <g id="station-completeness" transform="translate(520, 230)">
+            <rect x="-10" y="-35" width="20" height="40" fill="#1e2433" stroke="#38bdf8" stroke-width="1.5" />
+            <circle id="light-completeness" cx="0" cy="-20" r="6" fill="#38bdf8" />
+            <line x1="0" y1="-10" x2="0" y2="15" stroke="#38bdf8" stroke-width="2" stroke-dasharray="2,2" />
+            <text x="0" y="28" fill="#94a3b8" font-size="8" font-family="monospace" text-anchor="middle">TRACING PROBE (BL-88403)</text>
+          </g>
+
+          <!-- STATION 4: SHAM SALE SENSOR (OCCURRENCE RETRACTOR) -->
+          <g id="station-occurrence" transform="translate(620, 205)">
+            <ellipse cx="0" cy="15" rx="18" ry="8" fill="#0f172a" stroke="#334155" />
+            <rect x="-8" y="-45" width="16" height="50" fill="#334155" stroke="#475569" />
+            <circle id="bulb-occurrence" cx="0" cy="-45" r="7" fill="#10b981" />
+            <text x="0" y="28" fill="#94a3b8" font-size="8" font-family="monospace" text-anchor="middle">VOUCHING CYLINDER</text>
+          </g>
+
+          <!-- CENTRAL COMPARATOR: TRAVERSING CARRIAGE & DIAL INDICATOR -->
+          <g id="traversing-carriage" transform="translate(480, 195)">
+            <!-- Bronze Bushing Block -->
+            <polygon points="-30,-15 30,-15 35,15 -25,15" fill="#ca8a04" stroke="#713f12" />
+            <!-- Vertical Stylus Shaft -->
+            <rect x="-3" y="10" width="6" height="45" fill="#cbd5e1" stroke="#475569" />
+            <!-- Calibrated Dial Gauge Housing -->
+            <circle cx="0" cy="-45" r="30" fill="#0f172a" stroke="#475569" stroke-width="3" />
+            <circle cx="0" cy="-45" r="26" fill="#ffffff" />
+            <!-- Dial Markings -->
+            <circle cx="0" cy="-45" r="2" fill="#000" />
+            <line x1="0" y1="-70" x2="0" y2="-65" stroke="#000" stroke-width="1.5" />
+            <line x1="20" y1="-45" x2="15" y2="-45" stroke="#000" stroke-width="1.5" />
+            <line x1="-20" y1="-45" x2="-15" y2="-45" stroke="#000" stroke-width="1.5" />
+            <line x1="0" y1="-20" x2="0" y2="-25" stroke="#000" stroke-width="1.5" />
+            <!-- Rotating Needle Indicator -->
+            <line id="dial-needle" x1="0" y1="-45" x2="0" y2="-67" stroke="#dc2626" stroke-width="2" stroke-linecap="round" />
+            <text x="0" y="-36" fill="#1e293b" font-size="6" font-family="monospace" font-weight="bold" text-anchor="middle">DEV: 0.00%</text>
+          </g>
+
+          <!-- OPTICAL HIGHLIGHT RETICLE -->
+          <circle id="inspect-reticle" cx="480" cy="200" r="35" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.8">
+            <animateTransform attributeName="transform" type="rotate" from="0 480 200" to="360 480 200" dur="12s" repeatCount="indefinite" />
+          </circle>
+        </svg>
+      </div>
+
+      <!-- CARD FOOTER TELEMETRY -->
+      <div class="card-footer">
+        <div class="hint-label">
+          <kbd>KLIK TOMBOL ANOMALI</kbd> UNTUK MENGGERAKKAN MEKANISME & TELEMETRI AUDIT
+        </div>
+        <div class="telemetry-readout">
+          <div class="telemetry-item">STATUS: <span id="tel-status">SIAP · NOMINAL</span></div>
+          <div class="telemetry-item">CR: <span id="tel-cr">MODERATE</span></div>
+          <div class="telemetry-item">PDR: <span id="tel-pdr">MODERATE</span></div>
+          <div class="telemetry-item">NET ADJ: <span id="tel-adj">RP 0</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WORKBENCH CONTROL & AUDIT TELEMETRY PANEL -->
+    <div class="control-console">
+      
+      <!-- ANOMALY SELECTOR BUTTONS -->
+      <div class="selector-pane">
+        <div class="pane-title">
+          <span>Stasiun Uji Transaksi</span>
+          <span>Arens Ref</span>
+        </div>
+
+        <button class="anomaly-btn active" onclick="activateRig('nominal')">
+          <div class="btn-header">
+            <span>0. Alur Standar (Baseline)</span>
+            <span class="badge">NORMAL</span>
+          </div>
+          <div class="btn-sub">Kondisi ideal sebelum evaluasi defisiensi pengendalian</div>
+        </button>
+
+        <button class="anomaly-btn" onclick="activateRig('anomali1')">
+          <div class="btn-header">
+            <span>1. Bypass Limit Kredit</span>
+            <span class="badge">OTORISASI</span>
+          </div>
+          <div class="btn-sub">Apotek Sehat Prima · INV-231202 · Rp 185M (Limit 100M)</div>
+        </button>
+
+        <button class="anomaly-btn" onclick="activateRig('anomali2')">
+          <div class="btn-header">
+            <span>2. Pelanggaran Pisah Batas</span>
+            <span class="badge">TIMING / CUTOFF</span>
+          </div>
+          <div class="btn-sub">Klinika Sentra · INV-231203 · Kirim 3 Jan 2024 (Rp 320M)</div>
+        </button>
+
+        <button class="anomaly-btn" onclick="activateRig('anomali3')">
+          <div class="btn-header">
+            <span>3. Pengiriman Tanpa Faktur</span>
+            <span class="badge">COMPLETENESS</span>
+          </div>
+          <div class="btn-sub">Apotek Karsa Bina · BL-88403 · Unbilled Shipment (Rp 95M)</div>
+        </button>
+
+        <button class="anomaly-btn" onclick="activateRig('anomali4')">
+          <div class="btn-header">
+            <span>4. Penjualan Fiktif</span>
+            <span class="badge">OCCURRENCE</span>
+          </div>
+          <div class="btn-sub">PT Pharmacia Life · INV-231204 · Tanpa Bukti Kirim (Rp 450M)</div>
+        </button>
+
+        <button class="anomaly-btn" onclick="activateRig('anomali5')">
+          <div class="btn-header">
+            <span>5. Penggelembungan Harga</span>
+            <span class="badge">ACCURACY</span>
+          </div>
+          <div class="btn-sub">RS Medika Utama · INV-231205 · Selisih Rp 50.000/unit</div>
+        </button>
+      </div>
+
+      <!-- TELEMETRY & SUBSTANTIVE FINDING DETAILS -->
+      <div class="detail-pane">
+        <div>
+          <div class="pane-title">Telemetri & Tindak Lanjut Audit (Arens Ch. 14)</div>
+          
+          <div class="audit-grid">
+            <div class="metric-box">
+              <div class="metric-label">Asersi Audit Terdampak</div>
+              <div class="metric-val" id="det-assertion">Semua Terpenuhi</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Arah Pengujian (Audit Vector)</div>
+              <div class="metric-val" id="det-vector">Dual-Flow Balanced</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Tingkat Risiko Pengendalian (CR)</div>
+              <div class="metric-val" id="det-cr-box">Low / Moderate (Baseline)</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Dampak Deteksi Rinci (TOB)</div>
+              <div class="metric-val" id="det-tob">Prosedur Sampel Standar</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- JOURNAL ADJUSTMENT PROPOSAL -->
+        <div class="aje-box">
+          <div class="aje-title" id="det-aje-title">USULAN JURNAL PENYESUAIAN AUDIT (AJE)</div>
+          <div class="aje-entry" id="det-aje-entry">Tidak ada koreksi pada status nominal. Seluruh kuncian ERP berjalan sesuai baseline pengendalian internal.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CAPTION & MECHANICAL KEY LIST SESUAI SPEC SKILL ANATOMY -->
+    <div class="caption-footer">
+      <div><strong>Deskripsi Rig:</strong> Instrumen ini memodelkan sistem pemrosesan transaksi penjualan PT NDU ke dalam mekanisme perbandingan optik isometrik. Jalur rel bawah merepresentasikan <em>Forward Tracing</em> untuk pengujian Kelengkapan (Completeness), sedangkan rel pemindai atas merepresentasikan <em>Backward Vouching</em> untuk pengujian Keterjadian (Occurrence).</div>
+      <div class="legend-row">
+        <div class="legend-item"><span class="legend-dot" style="background:#38bdf8;"></span> Rel Bawah: Tracing (Completeness)</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#f43f5e;"></span> Rel Atas: Vouching (Occurrence)</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#fbbf24;"></span> Katup Pegas: Limit Kredit</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#10b981;"></span> Dial Gauge: Toleransi Nilai Wajar</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DOMAIN MODEL & KINETIC SCRIPT -->
+  <script>
+    // DATA MODEL SESUAI SUMBER AUDIT PT NDU & ARENS CHAPTER 14
+    const AUDIT_DOMAINS = {
+      nominal: {
+        status: "SIAP · NOMINAL",
+        cr: "LOW",
+        pdr: "MODERATE",
+        netAdj: "RP 0",
+        assertion: "Semua Terpenuhi",
+        vector: "Dual-Flow Balanced",
+        crDetail: "Low (Pengendalian Berfungsi)",
+        tob: "Sampel substantif rutin konfirmasi",
+        needleAngle: 0,
+        reticleX: 480,
+        reticleY: 195,
+        creditPin: "#10b981",
+        cutoffBladeY: 0,
+        tracingLight: "#38bdf8",
+        vouchingBulb: "#10b981",
+        ajeTitle: "STATUS: TIDAK ADA KOREKSI (NOMINAL)",
+        ajeText: "Tidak ada usulan jurnal penyesuaian. Sistem ERP memvalidasi dokumen secara seimbang."
+      },
+      anomali1: {
+        status: "DEFISIENSI · OVER-LIMIT",
+        cr: "HIGH",
+        pdr: "LOW",
+        netAdj: "REEVALUASI CADANGAN",
+        assertion: "Otorisasi & Realizable Value",
+        vector: "Internal Control Evaluation (TOC)",
+        crDetail: "HIGH (Bypass Kontrol Kredit ERP)",
+        tob: "Evaluasi Cadangan Kerugian Piutang Apotek Sehat Prima",
+        needleAngle: 45,
+        reticleX: 300,
+        reticleY: 305,
+        creditPin: "#f43f5e",
+        cutoffBladeY: 0,
+        tracingLight: "#38bdf8",
+        vouchingBulb: "#10b981",
+        ajeTitle: "TINDAK LANJUT AUDIT: CADANGAN PIUTANG RAGU-RAGU",
+        ajeText: "Dr. Beban Kerugian Piutang (Bad Debt Expense)   Rp [Disesuaikan]\n    Cr. Penyisihan Penurunan Nilai Piutang           Rp [Disesuaikan]\n*Catatan: Transaksi Rp 185M melampaui limit resmi Rp 100M tanpa persetujuan Manajer Kredit."
+      },
+      anomali2: {
+        status: "PISAH BATAS · CUTOFF ANOMALY",
+        cr: "HIGH",
+        pdr: "LOW",
+        netAdj: "-RP 320.000.000",
+        assertion: "Timing / Pisah Batas (Cutoff)",
+        vector: "Vouching Akhir Tahun (Sales Cutoff Test)",
+        crDetail: "HIGH (Premature Revenue Recognition)",
+        tob: "Perluas uji pisah batas 10 hari sebelum & sesudah neraca",
+        needleAngle: 90,
+        reticleX: 420,
+        reticleY: 260,
+        creditPin: "#10b981",
+        cutoffBladeY: 25,
+        tracingLight: "#38bdf8",
+        vouchingBulb: "#10b981",
+        ajeTitle: "AJE-01: KOREKSI PENJUALAN CUTOFF (KLINIKA SENTRA)",
+        ajeText: "Dr. Penjualan (Sales Revenue)               Rp 320.000.000\n    Cr. Piutang Usaha (Accounts Receivable)      Rp 320.000.000\n*Faktur tanggal 29 Des 2023, pengiriman fisik baru terjadi 3 Jan 2024 (BL-88405)."
+      },
+      anomali3: {
+        status: "UNBILLED SHIPMENT · UNDERSTATED",
+        cr: "HIGH",
+        pdr: "LOW",
+        netAdj: "+RP 95.000.000",
+        assertion: "Kelengkapan (Completeness)",
+        vector: "Forward Tracing (BL -> Faktur -> Jurnal)",
+        crDetail: "HIGH (Kegagalan Rekonsiliasi Surat Jalan)",
+        tob: "Uji tracing 100% surat jalan akhir tahun yang belum terbit faktur",
+        needleAngle: -60,
+        reticleX: 520,
+        reticleY: 230,
+        creditPin: "#10b981",
+        cutoffBladeY: 0,
+        tracingLight: "#f43f5e",
+        vouchingBulb: "#10b981",
+        ajeTitle: "AJE-02: AKRUAL PENGIRIMAN BELUM DIFAKTURKAN (APOTEK KARSA BINA)",
+        ajeText: "Dr. Piutang Usaha (Accounts Receivable)     Rp 95.000.000\n    Cr. Penjualan (Sales Revenue)                Rp 95.000.000\n*Barang dikirim 22 Des 2023 (BL-88403) namun belum dicatat hingga 31 Des 2023."
+      },
+      anomali4: {
+        status: "FRAUD ALERT · SHAM SALE",
+        cr: "MAXIMUM",
+        pdr: "VERY LOW",
+        netAdj: "-RP 450.000.000",
+        assertion: "Keterjadian (Occurrence)",
+        vector: "Backward Vouching (Jurnal -> Faktur -> BL)",
+        crDetail: "MAXIMUM (Penjualan Fiktif / Override Manajemen)",
+        tob: "Wajib Konfirmasi Positif 100% saldo material & uji penerimaan kas",
+        needleAngle: 140,
+        reticleX: 620,
+        reticleY: 205,
+        creditPin: "#10b981",
+        cutoffBladeY: 0,
+        tracingLight: "#38bdf8",
+        vouchingBulb: "#f43f5e",
+        ajeTitle: "AJE-03: ELIMINASI PENJUALAN FIKTIF (PT PHARMACIA LIFE)",
+        ajeText: "Dr. Penjualan (Sales Revenue)               Rp 450.000.000\n    Cr. Piutang Usaha (Accounts Receivable)      Rp 450.000.000\n*Penjualan dicatat 30 Des 2023 tanpa adanya Surat Jalan atau bukti fisik pengiriman."
+      },
+      anomali5: {
+        status: "PRICING MARKUP · OVERSTATEMENT",
+        cr: "HIGH",
+        pdr: "LOW",
+        netAdj: "-RP 50.000.000",
+        assertion: "Ketelitian / Akurasi (Accuracy)",
+        vector: "Recalculation & Price Authorization Test",
+        crDetail: "HIGH (Manipulasi Akses Master Price List)",
+        tob: "Verifikasi ulang harga faktur terhadap tabel harga terotorisasi",
+        needleAngle: 75,
+        reticleX: 480,
+        reticleY: 195,
+        creditPin: "#10b981",
+        cutoffBladeY: 0,
+        tracingLight: "#38bdf8",
+        vouchingBulb: "#fbbf24",
+        ajeTitle: "AJE-04: KOREKSI MARK-UP HARGA (RS MEDIKA UTAMA)",
+        ajeText: "Dr. Penjualan (Sales Revenue)               Rp 50.000.000\n    Cr. Piutang Usaha (Accounts Receivable)      Rp 50.000.000\n*Faktur ditagihkan Rp 175.000/unit (1.000 unit), harga resmi master adalah Rp 125.000/unit."
+      }
+    };
+
+    // FUNGSI INTERAKSI & KINETIK TRANSISI
+    function activateRig(key) {
+      const data = AUDIT_DOMAINS[key];
+      if (!data) return;
+
+      // Update State Tombol
+      document.querySelectorAll('.anomaly-btn').forEach(btn => btn.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+
+      // Update Telemetri Readout Card
+      document.getElementById('tel-status').innerText = data.status;
+      document.getElementById('tel-cr').innerText = data.cr;
+      document.getElementById('tel-pdr').innerText = data.pdr;
+      document.getElementById('tel-adj').innerText = data.netAdj;
+
+      // Update Detail Pane
+      document.getElementById('det-assertion').innerText = data.assertion;
+      document.getElementById('det-vector').innerText = data.vector;
+      document.getElementById('det-cr-box').innerText = data.crDetail;
+      document.getElementById('det-tob').innerText = data.tob;
+      document.getElementById('det-aje-title').innerText = data.ajeTitle;
+      document.getElementById('det-aje-entry').innerText = data.ajeText;
+
+      // Update Animasi Indikator Jarum Dial Gauge (Critically Damped Rotation)
+      const needle = document.getElementById('dial-needle');
+      needle.style.transition = "transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)";
+      needle.style.transformOrigin = "0px -45px";
+      needle.setAttribute("transform", `rotate(${data.needleAngle}, 0, -45)`);
+
+      // Update Posisi Reticle Inspeksi
+      const reticle = document.getElementById('inspect-reticle');
+      reticle.style.transition = "all 0.5s cubic-bezier(0.16, 1, 0.3, 1)";
+      reticle.setAttribute("cx", data.reticleX);
+      reticle.setAttribute("cy", data.reticleY);
+
+      // Mutasi State Visual Komponen Mesin
+      document.getElementById('pin-credit').setAttribute("fill", data.creditPin);
+      document.getElementById('light-completeness').setAttribute("fill", data.tracingLight);
+      document.getElementById('bulb-occurrence').setAttribute("fill", data.vouchingBulb);
+
+      const blade = document.getElementById('blade-cutoff');
+      blade.style.transition = "transform 0.4s ease";
+      blade.setAttribute("transform", `translate(0, ${data.cutoffBladeY})`);
+    }
+  </script>
+</body>
+</html>
