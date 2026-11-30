@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arsitektur Fase 1: Perencanaan & Parameter Risiko Sampling Audit (Chapter 17)</title>
+<style>
+  :root {
+    --bg: #090d16;
+    --panel: #111827;
+    --panel-border: #1f293d;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --cyan: #06b6d4;
+    --blue: #3b82f6;
+    --purple: #a855f7;
+    --amber: #f59e0b;
+    --green: #10b981;
+    --red: #ef4444;
+    --wire: #334155;
+    --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    padding: 24px;
+    min-height: 100vh;
+  }
+  .header {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .title-block h1 {
+    font-size: 1.35rem;
+    color: #fff;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .badge {
+    background: rgba(6, 182, 212, 0.15);
+    color: var(--cyan);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(6, 182, 212, 0.3);
+  }
+  .subtitle {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  .legend-bar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-family: var(--font-mono);
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+  }
+  .dot-cyan { background: var(--cyan); box-shadow: 0 0 6px var(--cyan); }
+  .dot-blue { background: var(--blue); box-shadow: 0 0 6px var(--blue); }
+  .dot-purple { background: var(--purple); box-shadow: 0 0 6px var(--purple); }
+  .dot-amber { background: var(--amber); box-shadow: 0 0 6px var(--amber); }
+  .dot-green { background: var(--green); box-shadow: 0 0 6px var(--green); }
+  .dot-red { background: var(--red); box-shadow: 0 0 6px var(--red); }
+
+  .layout-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 24px;
+  }
+  @media (max-width: 1024px) {
+    .layout-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Canvas Schematic */
+  .diagram-canvas {
+    background: #0b1120;
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .diagram-canvas::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(#1e293b 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .group-box {
+    border: 1px dashed var(--panel-border);
+    border-radius: 8px;
+    padding: 16px;
+    position: relative;
+    background: rgba(15, 23, 42, 0.6);
+  }
+  .group-title {
+    position: absolute;
+    top: -10px;
+    left: 14px;
+    background: #0b1120;
+    padding: 0 8px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+  }
+  .group-cyan .group-title { color: var(--cyan); }
+  .group-blue .group-title { color: var(--blue); }
+  .group-purple .group-title { color: var(--purple); }
+  .group-green .group-title { color: var(--green); }
+  .group-red .group-title { color: var(--red); }
+
+  .nodes-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-top: 4px;
+  }
+  .node-card {
+    background: #111827;
+    border: 1px solid #1e293b;
+    border-radius: 6px;
+    padding: 12px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+  .node-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  }
+  .node-card.cyan { border-left: 3px solid var(--cyan); }
+  .node-card.blue { border-left: 3px solid var(--blue); }
+  .node-card.purple { border-left: 3px solid var(--purple); }
+  .node-card.amber { border-left: 3px solid var(--amber); }
+  .node-card.green { border-left: 3px solid var(--green); }
+  .node-card.red { border-left: 3px solid var(--red); }
+
+  .node-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .node-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #f1f5f9;
+    margin-bottom: 6px;
+  }
+  .node-desc {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    line-height: 1.4;
+  }
+  .formula-badge {
+    margin-top: 8px;
+    padding: 4px 6px;
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: #38bdf8;
+  }
+
+  .connector-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: #64748b;
+    padding: 4px 0;
+  }
+  .connector-flow::before, .connector-flow::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background: #1e293b;
+  }
+  .wire-arrow {
+    color: var(--cyan);
+    font-weight: bold;
+  }
+
+  /* Sidebar Simulator & Inspector */
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .side-panel {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    padding: 18px;
+  }
+  .side-panel h3 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #f8fafc;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .form-group {
+    margin-bottom: 12px;
+  }
+  .form-group label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .slider-val {
+    color: var(--cyan);
+    font-weight: bold;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--cyan);
+  }
+  .calc-box {
+    background: #0b1120;
+    border: 1px solid #1e293b;
+    border-radius: 6px;
+    padding: 12px;
+    margin-top: 14px;
+  }
+  .calc-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    padding: 4px 0;
+    border-bottom: 1px solid #131d2e;
+  }
+  .calc-row:last-child {
+    border-bottom: none;
+    font-weight: bold;
+    color: #38bdf8;
+    margin-top: 4px;
+    padding-top: 6px;
+  }
+  .terminal-feed {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    background: #050811;
+    border: 1px solid #172033;
+    border-radius: 6px;
+    padding: 10px;
+    height: 220px;
+    overflow-y: auto;
+    color: #10b981;
+    line-height: 1.6;
+  }
+  .terminal-feed .log-line {
+    border-bottom: 1px dashed #0d1526;
+    padding: 2px 0;
+  }
+  .log-line span { color: #64748b; }
+  .log-line.warn { color: var(--amber); }
+  .log-line.danger { color: var(--red); }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="title-block">
+    <h1>Arsitektur Fase 1: Perencanaan & Parameter Sampling <span class="badge">Arens Ch. 17 (Step 1–8)</span></h1>
+    <div class="subtitle">Pemodelan arsitektur data flow, kalibrasi risiko audit (ARIA/ARIR/EPER), & relasi penentuan ukuran sampel.</div>
+  </div>
+  <div class="legend-bar">
+    <div class="legend-item"><span class="dot dot-cyan"></span> Tujuan & Unit</div>
+    <div class="legend-item"><span class="dot dot-blue"></span> Materialitas (TM)</div>
+    <div class="legend-item"><span class="dot dot-purple"></span> Model Risiko</div>
+    <div class="legend-item"><span class="dot dot-green"></span> Interface Fase 2</div>
+    <div class="legend-item"><span class="dot dot-red"></span> Feedback Loop</div>
+  </div>
+</header>
+
+<div class="layout-grid">
+  <!-- Schematic Diagram -->
+  <main class="diagram-canvas">
+
+    <!-- Group 1: Ruang Lingkup & Unit Sampling -->
+    <div class="group-box group-cyan">
+      <span class="group-title">G1: Ruang Lingkup & Definisi Populasi (Step 1–4)</span>
+      <div class="nodes-row">
+        <div class="node-card cyan" onclick="inspectNode('A1')">
+          <div class="node-tag"><span>Node A1.1</span><span>Step 1</span></div>
+          <div class="node-title">Tujuan Pengujian Rincian Saldo</div>
+          <div class="node-desc">Menguji kewajaran saldo Piutang Usaha (A/R), fokus utama pada asersi <b>Keberadaan (Existence)</b> & <b>Akurasi (Accuracy)</b>.</div>
+        </div>
+        <div class="node-card cyan" onclick="inspectNode('A2')">
+          <div class="node-tag"><span>Node A1.2</span><span>Step 2</span></div>
+          <div class="node-title">Definisi Salah Saji (Misstatement)</div>
+          <div class="node-desc">Kondisi selisih nilai buku (<i>Book Value</i>) terhadap nilai auditan (<i>Audited Value</i>), baik lebih saji maupun kurang saji.</div>
+        </div>
+        <div class="node-card cyan" onclick="inspectNode('A3')">
+          <div class="node-tag"><span>Node A1.3</span><span>Step 3 & 4</span></div>
+          <div class="node-title">Definisi Populasi & Sampling Unit</div>
+          <div class="node-desc">Populasi: Total daftar Piutang ($BV). Unit: Akun Pelanggan (Nonstatistical), Faktur (Variables), atau Setiap $1 (MUS).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector-flow">
+      <span>Kabel e1: Nilai Buku Terverifikasi ($BV)</span>
+      <span class="wire-arrow">▼</span>
+    </div>
+
+    <!-- Group 2: Materialitas Kinerja & Tolerable Misstatement -->
+    <div class="group-box group-blue">
+      <span class="group-title">G2: Penentuan Materialitas & Toleransi (Step 5)</span>
+      <div class="nodes-row">
+        <div class="node-card blue" style="grid-column: span 2;" onclick="inspectNode('TM')">
+          <div class="node-tag"><span>Node A2.1</span><span>Step 5</span></div>
+          <div class="node-title">Tolerable Misstatement (TM) / Materialitas Kinerja</div>
+          <div class="node-desc">Alokasi materialitas kinerja ke saldo piutang. Merupakan batas salah saji maksimum yang ditoleransi sebelum opini auditor terancam. Berfungsi sebagai <b>pembagi ukuran sampel ($n$)</b> dan <b>gerbang keputusan Fase 5</b> ($UMB \le TM$).</div>
+          <div class="formula-badge">TM = Alokasi Materialitas Kinerja ke Saldo Piutang Usaha</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector-flow">
+      <span>Kabel e2: Parameter Toleransi ($TM$)</span>
+      <span class="wire-arrow">▼</span>
+    </div>
+
+    <!-- Group 3: Model Risiko Audit & Kalibrasi Risiko Sampling -->
+    <div class="group-box group-purple">
+      <span class="group-title">G3: Kalibrasi Model Risiko Sampling Audit (Step 6–8)</span>
+      <div class="nodes-row">
+        <div class="node-card purple" onclick="inspectNode('ARIA')">
+          <div class="node-tag"><span>Node A3.1</span><span>Step 6</span></div>
+          <div class="node-title">ARIA (Risiko Keliru Terima)</div>
+          <div class="node-desc">Risiko menerima piutang sebagai wajar padahal salah saji > TM. Mengancam <b>Efektivitas Audit</b>. Berbanding terbalik dengan $n$.</div>
+          <div class="formula-badge">ARIA = AAR / (IR × CR × APR)</div>
+        </div>
+        <div class="node-card purple" onclick="inspectNode('ARIR')">
+          <div class="node-tag"><span>Node A3.2</span><span>Step 6 (Opt)</span></div>
+          <div class="node-title">ARIR (Risiko Keliru Tolak)</div>
+          <div class="node-desc">Risiko menolak piutang yang sebenarnya wajar. Mengancam <b>Efisiensi Audit</b> (pekerjaan audit berlebih). Dipakai di Variables Sampling.</div>
+        </div>
+        <div class="node-card amber" onclick="inspectNode('EPER')">
+          <div class="node-tag"><span>Node A3.3</span><span>Step 7 & 8</span></div>
+          <div class="node-title">EPER / Expected Misstatement (E*)</div>
+          <div class="node-desc">Estimasi salah saji populasi di muka berdasarkan audit tahun lalu & uji pengendalian. Berbanding lurus dengan $n$.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector-flow">
+      <span>Kabel e3, e4, e5: Fan-out Parameter Lengkap (BV, TM, ARIA, EPER)</span>
+      <span class="wire-arrow">▼</span>
+    </div>
+
+    <!-- Group 4: Fan-out Interface ke Fase 2 -->
+    <div class="group-box group-green">
+      <span class="group-title">G4: Interface Output ke Metode Sampling (Fase 2)</span>
+      <div class="nodes-row">
+        <div class="node-card green">
+          <div class="node-tag"><span>Interface B1</span><span>AICPA Guide</span></div>
+          <div class="node-title">Nonstatistical Sampling</div>
+          <div class="node-desc">Ukuran sampel dihitung: $n = (BV / TM) 	imes 	ext{Faktor Kepercayaan}(ARIA)$. Stratifikasi manual saldo besar.</div>
+        </div>
+        <div class="node-card green">
+          <div class="node-tag"><span>Interface B2</span><span>PPS / MUS</span></div>
+          <div class="node-title">Monetary Unit Sampling</div>
+          <div class="node-desc">Unit = $1 moneter. Interval $J = BV / n$. Otomatis memprioritaskan akun dengan saldo material.</div>
+        </div>
+        <div class="node-card green">
+          <div class="node-tag"><span>Interface B3</span><span>Variables</span></div>
+          <div class="node-title">Difference Estimation</div>
+          <div class="node-desc">Menggunakan kurva normal, standar deviasi, ARIA ($Z_A$), dan ARIR ($Z_R$) untuk menghitung $n$ dan presisi.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group 5: Feedback Loop Re-entry -->
+    <div class="group-box group-red">
+      <span class="group-title">G5: Feedback Loop Masukan dari Evaluasi (Fase 5)</span>
+      <div class="node-card red">
+        <div class="node-tag"><span>Kabel e16 (Dashed Red)</span><span>Evaluasi UMB > TM</span></div>
+        <div class="node-title">Re-evaluasi Perencanaan & Tindakan Korektif</div>
+        <div class="node-desc">Jika populasi ditolak pada gerbang akhir Fase 5, aliran mengulang kembali ke Fase 1 untuk: (1) Meminta klien mengoreksi pembukuan (<i>adjustment</i>), (2) Memperluas ukuran sampel dengan menurunkan toleransi, atau (3) Mengubah sifat & saat pengujian substantif lainnya.</div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Sidebar Simulator -->
+  <aside class="sidebar">
+    <div class="side-panel">
+      <h3><span>Simulator Parameter Fase 1</span> <span class="badge">Live</span></h3>
+      
+      <div class="form-group">
+        <label>Book Value Populasi ($BV): <span class="slider-val" id="lbl-bv">$1,200,000</span></label>
+        <input type="range" id="inp-bv" min="500000" max="3000000" step="50000" value="1200000" oninput="updateSim()">
+      </div>
+
+      <div class="form-group">
+        <label>Tolerable Misstatement (TM): <span class="slider-val" id="lbl-tm">$50,000</span></label>
+        <input type="range" id="inp-tm" min="20000" max="100000" step="5000" value="50000" oninput="updateSim()">
+      </div>
+
+      <div class="form-group">
+        <label>ARIA: <span class="slider-val" id="lbl-aria">5%</span></label>
+        <input type="range" id="inp-aria" min="1" max="15" step="1" value="5" oninput="updateSim()">
+      </div>
+
+      <div class="form-group">
+        <label>Expected Misstatement (E*): <span class="slider-val" id="lbl-eper">$5,000</span></label>
+        <input type="range" id="inp-eper" min="0" max="25000" step="1000" value="5000" oninput="updateSim()">
+      </div>
+
+      <div class="calc-box">
+        <div class="calc-row"><span>Rasio TM/BV:</span> <span id="res-ratio">4.17%</span></div>
+        <div class="calc-row"><span>Faktor Kepercayaan (ARIA):</span> <span id="res-factor">3.00</span></div>
+        <div class="calc-row"><span>Sampling Interval (MUS):</span> <span id="res-interval">$16,667</span></div>
+        <div class="calc-row"><span>Estimasi Sampel (n):</span> <span id="res-n">72 item</span></div>
+      </div>
+    </div>
+
+    <div class="side-panel">
+      <h3><span>Audit Trace Console</span> <span class="badge">Trace</span></h3>
+      <div class="terminal-feed" id="log-feed">
+        <div class="log-line"><span>[INIT]</span> Modul Fase 1 terinisialisasi.</div>
+        <div class="log-line"><span>[S1-4]</span> Asersi Existence & Accuracy ditetapkan.</div>
+        <div class="log-line"><span>[S5]</span> Alokasi TM diatur sebesar $50,000.</div>
+        <div class="log-line"><span>[S6]</span> ARIA dikalibrasi pada 5% (Audit Risk Model).</div>
+        <div class="log-line"><span>[S7]</span> E* ditetapkan sebesar $5,000.</div>
+        <div class="log-line"><span>[OUT]</span> Parameter disalurkan ke Fase 2 (MUS/Nonstat).</div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+function getConfidenceFactor(aria) {
+  // Interpolasi faktor keyakinan berdasarkan tabel AICPA (zero expected misstatement baseline)
+  if (aria <= 1) return 4.61;
+  if (aria <= 5) return 3.00;
+  if (aria <= 10) return 2.31;
+  return 1.90;
+}
+
+function updateSim() {
+  const bv = parseFloat(document.getElementById('inp-bv').value);
+  const tm = parseFloat(document.getElementById('inp-tm').value);
+  const aria = parseFloat(document.getElementById('inp-aria').value);
+  const eper = parseFloat(document.getElementById('inp-eper').value);
+
+  document.getElementById('lbl-bv').innerText = '$' + bv.toLocaleString();
+  document.getElementById('lbl-tm').innerText = '$' + tm.toLocaleString();
+  document.getElementById('lbl-aria').innerText = aria + '%';
+  document.getElementById('lbl-eper').innerText = '$' + eper.toLocaleString();
+
+  const ratio = (tm / bv) * 100;
+  const factor = getConfidenceFactor(aria);
+  
+  // Penyesuaian ekspektasi salah saji terhadap faktor
+  const expAdjustment = 1 + (eper / tm);
+  const effectiveFactor = factor * expAdjustment;
+
+  const n = Math.ceil((bv / tm) * effectiveFactor);
+  const interval = Math.floor(bv / n);
+
+  document.getElementById('res-ratio').innerText = ratio.toFixed(2) + '%';
+  document.getElementById('res-factor').innerText = effectiveFactor.toFixed(2);
+  document.getElementById('res-interval').innerText = '$' + interval.toLocaleString();
+  document.getElementById('res-n').innerText = n + ' item';
+
+  logTrace(`[CALC] TM=$${tm.toLocaleString()}, ARIA=${aria}%, E*=$${eper.toLocaleString()} → n=${n}`);
+}
+
+function logTrace(msg) {
+  const feed = document.getElementById('log-feed');
+  const row = document.createElement('div');
+  row.className = 'log-line';
+  row.innerHTML = `<span>[${new Date().toLocaleTimeString()}]</span> ${msg}`;
+  feed.prepend(row);
+  if (feed.childNodes.length > 25) feed.removeChild(feed.lastChild);
+}
+
+function inspectNode(id) {
+  logTrace(`[INSPECT] Pengguna menginspeksi node: ${id}`);
+}
+</script>
+
+</body>
+</html>
