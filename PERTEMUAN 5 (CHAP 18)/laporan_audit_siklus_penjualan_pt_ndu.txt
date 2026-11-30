@@ -1,0 +1,218 @@
+================================================================================
+LAPORAN HASIL AUDIT DAN KERTAS KERJA PEMERIKSAAN
+SIKLUS PENJUALAN DAN PENAGIHAN (SALES & COLLECTION CYCLE)
+KAP ARENS & PARTNERS — TAHUN BUKU 2023
+================================================================================
+
+KLIEN               : PT Nusantara Distribusi Utama (NDU)
+PERIODE AUDIT       : Tahun Buku Berakhir 31 Desember 2023
+STANDAR AUDIT       : Standar Profesional Akuntan Publik (SPAP): SA 240, SA 315,
+                      SA 330, SA 500, SA 505 & Arens 18th Ed. Chapter 14
+STATUS DOKUMEN      : Kertas Kerja Final & Rekomendasi Audit
+KLASIFIKASI         : Confidential / Kertas Kerja Auditor Independen
+
+--------------------------------------------------------------------------------
+1. RINGKASAN EKSEKUTIF DAN PROFIL KLIEN
+--------------------------------------------------------------------------------
+Kantor Akuntan Publik (KAP) Arens & Partners telah menyelesaikan pengujian audit
+atas Siklus Penjualan dan Penagihan pada PT Nusantara Distribusi Utama (NDU)
+untuk tahun buku yang berakhir pada tanggal 31 Desember 2023. PT NDU adalah
+perusahaan distributor wholesale alat kesehatan dan produk farmasi terkemuka
+dengan operasional berbasis sistem Enterprise Resource Planning (ERP) terintegrasi.
+
+Berdasarkan prosedur penilaian risiko (Risk Assessment Procedures) sesuai SA 315
+dan SA 240, auditor mengidentifikasi adanya lonjakan pendapatan abnormal sebesar
+32% pada Triwulan IV 2023. Lonjakan ini dipicu oleh skema insentif bonus
+penjualan manajemen direksi yang agresif menjelang penutupan tahun buku.
+
+Hasil Pengujian Pengendalian (Tests of Controls / TOC) dan Pengujian Substantif
+atas Transaksi (Substantive Tests of Transactions / STOT) menemukan 5 (lima)
+anomali audit material yang menyebabkan overstatement signifikan pada pos
+Penjualan dan Piutang Usaha per 31 Desember 2023.
+
+--------------------------------------------------------------------------------
+2. KERANGKA KONSEPTUAL: SIKLUS AKUNTANSI VS SIKLUS AUDIT
+--------------------------------------------------------------------------------
+Dalam pelaksanaan audit siklus penjualan dan penagihan, auditor membedakan
+secara tegas antara dua arah pemrosesan bukti:
+
+A. SIKLUS AKUNTANSI (TRACING / PENELUSURAN MAJU)
+   - Arah Pengujian : Dari Dokumen Sumber (Customer PO, Surat Jalan / Bill of Lading)
+                      menuju ke Jurnal Penjualan, Buku Besar (General Ledger),
+                      Buku Pembantu Piutang (Sub-Ledger), hingga Laporan Keuangan.
+   - Tujuan Audit   : Membuktikan asersi KELENGKAPAN (COMPLETENESS).
+   - Fokus Deteksi  : Mendeteksi pengiriman fisik barang yang telah keluar dari
+                      gudang namun belum diterbitkan faktur atau belum dicatat
+                      dalam pembukuan (unbilled shipments / understatement).
+
+B. SIKLUS AUDIT (VOUCHING / PEMERIKSAAN BUKTI TRANSAKSI)
+   - Arah Pengujian : Dari Laporan Keuangan / Saldo Buku Besar / Jurnal Penjualan
+                      menelusuri mundur ke Dokumen Pendukung (Surat Jalan, Pesanan
+                      Pelanggan, dan Faktur Penjualan).
+   - Tujuan Audit   : Membuktikan asersi KETERJADIAN (OCCURRENCE).
+   - Fokus Deteksi  : Mendeteksi transaksi penjualan fiktif, transaksi ganda,
+                      atau pengakuan penjualan tanpa adanya penyerahan barang
+                      secara sah (sham sales / overstatement).
+
+--------------------------------------------------------------------------------
+3. MATRIKS TEMUAN 5 (LIMA) ANOMALI AUDIT MATERIAL
+--------------------------------------------------------------------------------
+
+[ANOMALI 1] Otorisasi Batas Kredit Terlampaui (Credit Limit Override)
+- Pelanggan         : Apotek Sehat Prima (Kode: CUST-002)
+- Dokumen Terkait   : Customer PO No. PO-2023-882 (18/12/2023)
+                      Faktur Penjualan No. INV-231202 (20/12/2023)
+                      Surat Jalan No. BL-88402 (20/12/2023 via NDU Logistics B 9102 K)
+- Nilai Transaksi   : Rp 185.000.000
+- Batas Kredit ERP  : Rp 100.000.000
+- Defisiensi Sistem : Sistem ERP meloloskan penerbitan Sales Order dan Invoice
+                      melebihi credit limit tanpa adanya persetujuan resmi atau
+                      otorisasi tertulis dari Manajer Kredit.
+- Asersi Dilanggar  : Otorisasi (Authorization) dan Valuasi / Realizable Value.
+- Prosedur Audit    : TOC: Uji test data kuncian limit kredit pada modul ERP.
+                      STOT: Evaluasi kecukupan cadangan kerugian piutang tak tertagih.
+- Rekomendasi AJE   : Tidak ada penyesuaian saldo langsung, namun sistem harus
+                      mengunci otomatis pesanan yang melampaui limit kredit.
+
+[ANOMALI 2] Pelanggaran Pisah Batas Penjualan (Sales Cutoff Violation)
+- Pelanggan         : Klinika Sentra Farmasi (Kode: CUST-003)
+- Dokumen Terkait   : Faktur Penjualan No. INV-231203 (29/12/2023)
+                      Surat Jalan No. BL-88405 (03/01/2024 via NDU Logistics B 9105 K)
+- Nilai Transaksi   : Rp 320.000.000
+- Defisiensi Sistem : Penjualan telah diakui dan dibukukan pada Desember 2023,
+                      padahal penyerahan fisik barang di loading dock baru terjadi
+                      pada tanggal 3 Januari 2024.
+- Asersi Dilanggar  : Pisah Batas (Cutoff / Timing).
+- Prosedur Audit    : Sales Cutoff Test: Membandingkan tanggal Surat Jalan dengan
+                      tanggal pencatatan faktur pada Jurnal Penjualan 10 hari
+                      sebelum dan sesudah tanggal neraca 31 Desember 2023.
+- Usulan Koreksi    : Mengeliminasi pengakuan penjualan dan piutang tahun 2023
+                      sebesar Rp 320.000.000 melalui Jurnal Penyesuaian AJE-01.
+
+[ANOMALI 3] Pengiriman Barang Belum Difakturkan (Unbilled Shipment)
+- Pelanggan         : Apotek Karsa Bina (Kode: CUST-005)
+- Dokumen Terkait   : Surat Jalan No. BL-88403 (22/12/2023 via Trans Express B 9441 T)
+- Nilai Transaksi   : Rp 95.000.000
+- Defisiensi Sistem : Barang fisik telah diserahkan dan dikirim ke pelanggan pada
+                      tanggal 22 Desember 2023, tetapi Bagian Penagihan belum
+                      menerbitkan faktur penjualan hingga akhir tahun buku 2023.
+- Asersi Dilanggar  : Kelengkapan (Completeness).
+- Prosedur Audit    : Tracing: Melakukan penelusuran maju dari nomor urut Surat
+                      Jalan di gudang ke Faktur Penjualan dan Jurnal Penjualan.
+- Usulan Koreksi    : Mencatat piutang dan penjualan yang belum terakru per 31
+                      Desember 2023 sebesar Rp 95.000.000 melalui Jurnal AJE-02.
+
+[ANOMALI 4] Penjualan Fiktif Tanpa Bukti Pengiriman (Sham Sale)
+- Pelanggan         : PT Pharmacia Life (Kode: CUST-004)
+- Dokumen Terkait   : Faktur Penjualan No. INV-231204 (30/12/2023)
+                      Surat Jalan: TIDAK ADA (No Bill of Lading / BL)
+- Nilai Transaksi   : Rp 450.000.000
+- Defisiensi Sistem : Bagian Akuntansi dapat menginput faktur penjualan langsung
+                      ke dalam Jurnal Penjualan tanpa adanya validasi matching
+                      tiga arah (3-way match) terhadap dokumen fisik pengiriman.
+- Asersi Dilanggar  : Keterjadian (Occurrence).
+- Prosedur Audit    : Vouching: Memeriksa entri jurnal penjualan ke dokumen sumber
+                      pengiriman dan konfirmasi fisik ke bagian gudang/ekspedisi.
+- Usulan Koreksi    : Membatalkan seluruh pengakuan transaksi fiktif sebesar
+                      Rp 450.000.000 melalui Jurnal Penyesuaian AJE-03.
+
+[ANOMALI 5] Salah Penerapan Harga Jual (Pricing Overstatement)
+- Pelanggan         : RS Medika Utama (Kode: CUST-001)
+- Dokumen Terkait   : Faktur Penjualan No. INV-231205 (31/12/2023)
+                      Surat Jalan No. BL-88404 (31/12/2023)
+                      Master Price List Resmi ERP
+- Rincian Transaksi : Kuantitas: 1.000 unit
+                      Harga di Faktur      : Rp 175.000 / unit (Total: Rp 175.000.000)
+                      Harga Master ERP     : Rp 125.000 / unit (Total: Rp 125.000.000)
+                      Selisih Harga        : Rp  50.000 / unit (Overstatement: Rp 50.000.000)
+- Defisiensi Sistem : Hak akses otorisasi untuk mengubah harga jual pada transaksi
+                      faktur di modul ERP tidak dikunci secara independen.
+- Asersi Dilanggar  : Akurasi / Ketepatan (Accuracy).
+- Prosedur Audit    : STOT: Menghitung ulang (recompute) perkalian harga satuan dan
+                      membandingkannya dengan Master Price List terotorisasi.
+- Usulan Koreksi    : Menyesuaikan kelebihan harga jual sebesar Rp 50.000.000
+                      melalui Jurnal Penyesuaian AJE-04.
+
+--------------------------------------------------------------------------------
+4. REKAPITULASI JURNAL PENYESUAIAN AUDIT (ADJUSTING JOURNAL ENTRIES / AJE)
+--------------------------------------------------------------------------------
+
+| No. AJE | Nama Akun & Uraian Transaksi Koreksi                   | Debit (Rp)    | Kredit (Rp)   |
+|---------|--------------------------------------------------------|---------------|---------------|
+| AJE-01  | Penjualan (Sales Revenue)                              | 320.000.000   |               |
+|         |   Piutang Usaha (Klinika Sentra - Cutoff Violation)    |               | 320.000.000   |
+|         | (Koreksi penjualan 2023 atas barang dikirim Jan 2024)  |               |               |
+|---------|--------------------------------------------------------|---------------|---------------|
+| AJE-02  | Piutang Usaha (Apotek Karsa Bina - Unbilled Shipment)  |  95.000.000   |               |
+|         |   Penjualan (Sales Revenue)                            |               |  95.000.000   |
+|         | (Pencatatan pengiriman barang 22 Des belum difaktur)   |               |               |
+|---------|--------------------------------------------------------|---------------|---------------|
+| AJE-03  | Penjualan (Sales Revenue)                              | 450.000.000   |               |
+|         |   Piutang Usaha (PT Pharmacia Life - Penjualan Fiktif) |               | 450.000.000   |
+|         | (Eliminasi pencatatan penjualan fiktif tanpa dokumen)  |               |               |
+|---------|--------------------------------------------------------|---------------|---------------|
+| AJE-04  | Penjualan (Sales Revenue)                              |  50.000.000   |               |
+|         |   Piutang Usaha (RS Medika Utama - Salah Harga)        |               |  50.000.000   |
+|         | (Koreksi selisih harga faktur Rp 175k vs master 125k)  |               |               |
+|---------|--------------------------------------------------------|---------------|---------------|
+| TOTAL PENYESUAIAN AUDIT                                          | 915.000.000   | 915.000.000   |
+
+DAMPAK NETTO KOREKSI PADA LAPORAN KEUANGAN:
+- Dampak pada Penjualan Bruto  : Koreksi Penurunan Bersih = Rp 725.000.000
+- Dampak pada Piutang Usaha    : Koreksi Penurunan Bersih = Rp 725.000.000
+- Saldo Penjualan Bruto Awal   : Rp 85.400.000.000
+  Saldo Penjualan Setelah Audit: Rp 84.675.000.000
+- Saldo Piutang Usaha Awal     : Rp 18.370.000.000
+  Saldo Piutang Setelah Audit  : Rp 17.645.000.000
+- Laba Bersih Awal (Unaudited) : Rp  7.300.000.000
+  Laba Bersih Setelah Koreksi  : Mengalami penurunan material sebesar Rp 725.000.000
+                                 (sebelum efek pajak penghasilan terkait).
+
+--------------------------------------------------------------------------------
+5. PROSEDUR KONFIRMASI PIUTANG USAHA (SA 505)
+--------------------------------------------------------------------------------
+Auditor mengirimkan Surat Konfirmasi Positif Piutang Usaha kepada pelanggan
+dengan saldo material di atas Rp 100.000.000:
+- Sampel Utama      : RS Medika Utama (Kode: CUST-001)
+- Saldo Tercatat PT NDU per 31/12/2023: Rp 3.175.000.000
+- Komposisi Saldo   :
+  * 0 - 30 Hari     : Rp   175.000.000 (Termasuk INV-231205 yang salah harga)
+  * 31 - 60 Hari    : Rp 1.200.000.000
+  * 61 - 90 Hari    : Rp 1.800.000.000
+  * > 90 Hari       : Rp             0
+- Hasil Konfirmasi  : Pihak RS Medika Utama mengonfirmasi bahwa terdapat selisih
+                      faktur INV-231205 sebesar Rp 50.000.000 sesuai kontrak
+                      katalog resmi. Saldo yang diakui benar oleh pelanggan adalah
+                      sebesar Rp 3.125.000.000.
+
+--------------------------------------------------------------------------------
+6. PENILAIAN RISIKO PENGENDALIAN DAN REKOMENDASI AUDITOR
+--------------------------------------------------------------------------------
+1. REVISI PENILAIAN RISIKO AUDIT
+   - Tingginya tingkat deviasi (high exception rate) dalam pengujian TOC dan STOT
+     mengharuskan auditor menaikkan Risiko Pengendalian (Control Risk / CR) ke
+     tingkat TINGGI (HIGH). Pengendalian otomatis ERP terbukti dapat di-bypass.
+   - Konsekuensinya, Risiko Deteksi Terencana (Planned Detection Risk / PDR)
+     diturunkan ke tingkat RENDAH (LOW), yang mewajibkan auditor memperluas
+     ukuran sampel substantif dan melakukan audit mendalam atas seluruh saldo akhir.
+
+2. REKOMENDASI PENGENDALIAN INTERNAL KEPADA MANAJEMEN PT NDU:
+   a. Otorisasi Kredit Otomatis:
+      Mengaktifkan hard-lock pada sistem ERP sehingga faktur penjualan tidak dapat
+      dicetak apabila limit kredit pelanggan terlampaui tanpa approval digital
+      dari Manajer Kredit.
+   b. Sistem 3-Way Match Terintegrasi:
+      Mewajibkan input nomor Surat Jalan (Bill of Lading) yang telah terverifikasi
+      barcode scanner gudang sebelum modul akuntansi dapat membuat faktur penjualan.
+   c. Verifikasi Kelengkapan Nomor Urut (Sequence Check):
+      Menerapkan review independen mingguan atas seluruh Surat Jalan yang belum
+      memiliki pasangan faktur untuk mencegah unbilled shipments.
+   d. Pembatasan Hak Akses Master Price List:
+      Menutup hak akses penyesuaian harga satuan di level staf penjualan/billing;
+      perubahan harga diskon khusus hanya boleh dilakukan oleh Manajer Penjualan.
+
+--------------------------------------------------------------------------------
+Dibuat oleh   : Tim Audit Lapangan — KAP Arens & Partners
+Direviu oleh  : Audit Senior & Partner in Charge
+Tanggal       : 31 Desember 2023 / Laporan Audit Final TA 2023
+================================================================================
